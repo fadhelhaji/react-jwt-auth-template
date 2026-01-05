@@ -2,7 +2,7 @@ import { useContext } from "react";
 import { Link } from "react-router";
 import { UserContext } from "../Contexts/UserContext";
 
-const NavBar = () => {
+function Navbar() {
   const { user, setUser } = useContext(UserContext);
 
   const signOut = () => {
@@ -12,22 +12,21 @@ const NavBar = () => {
 
   return (
     <nav>
+      {/* Always visible links */}
+      <Link to="/">Home</Link>
+      <Link to="/class">Class List</Link>
+
       {user ? (
         <>
-          <li>Welcome, {user.username}</li>
+          <Link to="/class/new">Create Class</Link>
+          <span>Welcome, {user.username}</span>
           <button onClick={signOut}>Sign Out</button>
         </>
       ) : (
-        <button>
-          <Link to="/sign-up">Sign Up</Link>
-        </button>
+        <Link to="/sign-up">Sign Up</Link>
       )}
-
-      <button>
-        <Link to="/home">Home</Link>
-      </button>
     </nav>
   );
-};
+}
 
-export default NavBar;
+export default Navbar;
